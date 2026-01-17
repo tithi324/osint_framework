@@ -1,0 +1,67 @@
+# OSINT Framework Configuration
+# Copy this file and add your API keys
+
+# API Keys (leave empty if not available)
+api_keys:
+  haveibeenpwned: ""  # Get from: https://haveibeenpwned.com/API/Key
+  shodan: ""  # Get from: https://account.shodan.io/
+  google_custom_search:
+    api_key: ""  # Get from: https://developers.google.com/custom-search
+    search_engine_id: ""
+  github: ""  # Get from: https://github.com/settings/tokens
+
+# Module Settings
+modules:
+  whois:
+    enabled: true
+    timeout: 10
+  
+  dns:
+    enabled: true
+    timeout: 5
+    subdomain_wordlist: "data/subdomains.txt"
+    max_subdomains: 100
+  
+  social_intel:
+    enabled: true
+    github_search: true
+    linkedin_search: false  # Requires manual implementation
+    twitter_search: false   # Requires API access
+  
+  breach_checker:
+    enabled: true
+    check_pastes: true
+  
+  search_recon:
+    enabled: true
+    shodan_search: true
+    wayback_machine: true
+    google_dorking: false  # Requires API key
+
+# Output Settings
+output:
+  directory: "reports"
+  formats:
+    - "html"
+    - "json"
+    - "csv"
+  include_raw_data: true
+  
+# Logging
+logging:
+  level: "INFO"  # DEBUG, INFO, WARNING, ERROR
+  file: "logs/osint.log"
+  console: true
+
+# Rate Limiting
+rate_limiting:
+  enabled: true
+  requests_per_second: 2
+  delay_between_modules: 1
+
+# Reconnaissance Settings
+recon:
+  max_threads: 5
+  timeout: 30
+  user_agent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"
+  verify_ssl: true
